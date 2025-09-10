@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(180deg, #2980b9 0%, #eaf6ff 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Prompt', sans-serif;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            color: #2980b9;
+            text-shadow: 0 2px 8px #6dd5fa44;
+            margin-bottom: 0.5rem;
+        }
+        #cart-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        .product {
+            background: linear-gradient(180deg, #fff 80%, #eaf6ff 100%);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(44,62,80,0.12);
+            padding: 2rem 1.2rem 1.2rem 1.2rem;
+            width: 270px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product img {
+            border-radius: 14px;
+            box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+            margin-bottom: 1.2rem;
+            width: 180px;
+            height: 270px;
+            object-fit: cover;
+        }
+        .product h2 {
+            font-size: 1.25rem;
+            color: #2980b9;
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .product p {
+            font-size: 1.05rem;
+            color: #555;
+            margin-bottom: 1.2rem;
+        }
+        .price {
+            font-size: 1.15rem;
+            color: #e74c3c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 0.7rem;
+            display: block;
+        }
+        #cart-empty {
+            text-align: center;
+            color: #888;
+            margin-top: 2rem;
+            font-size: 1.2rem;
+        }
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 2.5rem auto 0 auto;
+            background: linear-gradient(90deg, #2980b9 60%, #6dd5fa 100%);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 28px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background: linear-gradient(90deg, #6dd5fa 60%, #2980b9 100%);
+            transform: scale(1.05);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>ตะกร้าสินค้า</h1>
+    </header>
+    <main>
+        <section id="cart-items">
+            <!-- รายการสินค้าจะถูกแสดงที่นี่ด้วย JS -->
+        </section>
+        <div id="cart-empty" style="text-align:center; color:#888; margin-top:2rem; display:none;">ยังไม่มีสินค้าที่เลือก</div>
+    </main>
+    <footer>
+        <p>© 2025 ร้านหนังสือออนไลน์</p>
+    <a href="index.html" class="back-btn">← กลับหน้าร้านหนังสือ</a>
+    <footer>
+        <p>© 2025 ร้านหนังสือออนไลน์</p>
+    </footer>
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const cartItems = document.getElementById('cart-items');
+        const cartEmpty = document.getElementById('cart-empty');
+        function renderCart() {
+            cartItems.innerHTML = '';
+            if(cart.length === 0) {
+                cartEmpty.style.display = 'block';
+                return;
+            } else {
+                cartEmpty.style.display = 'none';
+            }
+            cart.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'product';
+                div.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}">
+                    <h2>${item.title}</h2>
+                    <p>${item.desc}</p>
+                    <span class="price">${item.price}</span>
+                    <button class="remove-btn" data-idx="${idx}">ลบหนังสือ</button>
+                `;
+                cartItems.appendChild(div);
+            });
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const idx = parseInt(btn.getAttribute('data-idx'));
+                    cart.splice(idx, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                });
+            });
+        }
+        renderCart();
+        .remove-btn {
+            background: linear-gradient(90deg, #e74c3c 60%, #f8ffae 100%);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 22px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .remove-btn:hover {
+            background: linear-gradient(90deg, #f8ffae 60%, #e74c3c 100%);
+            transform: scale(1.05);
+        }
+    </script>
+</body>
+</html>
